@@ -1,0 +1,28 @@
+{% extends 'quiz/adminbase.html' %}
+{% block content %}
+
+<div class="container mt-5">
+  <h2 class="text-center mb-4">🎥 All Uploaded Videos</h2>
+  <div class="row">
+    {% for video in videos %}
+    <div class="col-md-6 col-lg-4 mb-4">
+      <div class="card shadow rounded">
+        <div class="ratio ratio-16x9">
+          <iframe src="{{ video.youtube_url | safe }}" frameborder="0" allowfullscreen></iframe>
+        </div>
+        <div class="card-body">
+          <h5 class="card-title">{{ video.title }}</h5>
+          <p class="card-text">{{ video.description }}</p>
+          <a href="{% url 'delete-video' video.id %}" class="btn btn-danger btn-sm">Delete</a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+      <p class="text-center">No videos found.</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}
